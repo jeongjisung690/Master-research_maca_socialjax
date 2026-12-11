@@ -62,6 +62,42 @@ Clean Upの設定はHarvestの学習設定を継承し、環境、観測版、β
 最初からFCGradを使う場合は `GRADIENT_START_ENV_STEPS=0` を指定します。
 既存保存先を新しい学習で上書きしません。
 
+## 複数seedの逐次実行
+
+`train_seeds` を使うと、指定した順に独立した学習を実行できます。
+各seedを別のPythonプロセスで起動し、学習・最終PKL保存・設定された最終評価・
+W&Bの終了処理が完了してから次のseedを開始します。
+seed間でパラメータ、Adam状態、環境状態、乱数状態を引き継ぎません。
+学習用の `SEED` だけを変更し、`INITIAL_STATE_SEED` と `TEST_SEED` は共通の比較条件として維持します。
+
+```bash
+# SocialJax/ で実行。31 → 32 → 33 → 34の順に実行します。
+python -m algorithms.FCGradIPPO.train_seeds --config-name harvest_fcgrad --seeds 31,32,33,34
+python -m algorithms.FCGradIPPO.train_seeds --config-name cleanup_fcgrad --seeds 31,32,33,34
+python -m algorithms.FCGradIPPO.train_seeds --config-name harvest_adaptive --seeds 31,32,33,34
+python -m algorithms.FCGradIPPO.train_seeds --config-name cleanup_adaptive --seeds 31,32,33,34
+```
+
+各コマンドは指定した1手法・1シナリオのseed列を実行します。
+通常の学習と同じく `runs/<ENV_NAME>/paper_<ACTOR_OBJECTIVE>_seed31/` などに
+`actor.pkl` と `training_state.pkl` を保存します。その他のHydra設定も末尾に指定できます。
+seed一覧は空白で区切らず、`--seeds 31,32,33,34` の形式で渡してください。
+
+```bash
+# 保存先を変える場合、${SEED}を含めてseedごとの保存先を分けます。
+# シングルクォートでシェルによる${...}の展開を防ぎます。
+python -m algorithms.FCGradIPPO.train_seeds --config-name cleanup_adaptive --seeds 31,32,33,34 \
+  'OUTPUT_DIR=./algorithms/FCGradIPPO/runs/${ENV_NAME}/series2_${ACTOR_OBJECTIVE}_seed${SEED}' \
+  WANDB_MODE=disabled
+```
+
+起動前に全seedの保存先を確認し、既存フォルダや保存先の重複があれば学習を開始せず停止します。
+既に完了したseedがある場合は一覧から外すか、新しい保存先を指定してください。
+途中のseedが失敗すると後続seedも停止します。Ctrl+Cでは現在のseedへ割り込みを送り、
+既存の `interrupted.pkl` 保存処理を待ってから終了します。
+独立した初期化を保つため、このCLIでは `RESUME` を指定できません。
+途中のseedの再開には通常の `train` CLIを使い、完了後に残りのseedを実行してください。
+
 射影と個人勾配の混合を切り分ける対照条件も、同じ学習ループで実行できます。
 
 ```bash
