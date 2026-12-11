@@ -1,0 +1,9 @@
+# Inherit the Harvest rollout, optimizer and delayed-gradient schedule.
+defaults:
+- harvest_fcgrad
+- _self_
+ENV_NAME: clean_up
+ENV_KWARGS:
+  observation_version: corrected
+BETA: 0.7
+PROJECT: socialjax_clean_up

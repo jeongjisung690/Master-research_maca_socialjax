@@ -1,0 +1,7 @@
+# IPPO with revised signed protection; retain the FCGrad rollout/warmup schedule.
+defaults:
+- harvest_fcgrad
+- _self_
+ACTOR_OBJECTIVE: adaptive_revision
+ADAPTIVE_REVISION_H_POSITIVE: 35
+ADAPTIVE_REVISION_H_NEGATIVE: -5

@@ -1,0 +1,58 @@
+{
+  "seed": 900030,
+  "episodes": 2,
+  "returns": [
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "team_return": 1.0,
+  "min_return": 0.0,
+  "jain_given_nonzero": 0.1428571492433548,
+  "gini_given_nonzero": 0.8571428656578064,
+  "nonzero_episode_count": 2,
+  "all_zero_fraction": 0.0,
+  "any_zero_fraction": 1.0,
+  "zero_agent_fraction": 0.8571429252624512,
+  "episode_metrics": {
+    "all_zero": [
+      false,
+      false
+    ],
+    "gini": [
+      0.8571428656578064,
+      0.8571428656578064
+    ],
+    "jain": [
+      0.1428571492433548,
+      0.1428571492433548
+    ],
+    "min_return": [
+      0.0,
+      0.0
+    ],
+    "team_return": [
+      1.0,
+      1.0
+    ],
+    "zero_agent_fraction": [
+      0.8571429252624512,
+      0.8571429252624512
+    ]
+  }
+}

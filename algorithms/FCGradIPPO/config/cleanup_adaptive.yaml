@@ -1,0 +1,6 @@
+defaults:
+- cleanup_fcgrad
+- _self_
+ACTOR_OBJECTIVE: adaptive_revision
+ADAPTIVE_REVISION_H_POSITIVE: 200
+ADAPTIVE_REVISION_H_NEGATIVE: -20

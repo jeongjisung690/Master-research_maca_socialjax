@@ -1,0 +1,33 @@
+{
+  "unit_tests": {
+    "command": "python -m unittest algorithms.FCGradIPPO.tests.test_ippo -v",
+    "tests": 5,
+    "result": "passed"
+  },
+  "cli_smoke": {
+    "path": "algorithms/FCGradIPPO/diagnostics/harvest_smoke_seed31_20261203",
+    "agents": 7,
+    "num_envs": 2,
+    "episode_length": 6,
+    "total_env_steps": 24,
+    "per_agent_optimizer_steps": [
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12
+    ]
+  },
+  "cli_resume": {
+    "path": "algorithms/FCGradIPPO/diagnostics/harvest_resume_smoke_seed31_20261203",
+    "checkpoint_env_step": 8,
+    "final_env_step": 24,
+    "final_state_exactly_matches_uninterrupted": true,
+    "max_abs_difference": 0.0
+  },
+  "learning_convergence_tested": false,
+  "long_gpu_run_started": false,
+  "long_gpu_run_not_started_reason": "Existing GPU job used approximately 14.6 GiB of 16 GiB; only CPU functional tests were run."
+}

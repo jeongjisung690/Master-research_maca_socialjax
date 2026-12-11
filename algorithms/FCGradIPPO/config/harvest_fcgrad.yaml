@@ -1,0 +1,53 @@
+# Paper Appendix C.3: 64 envs, 1000 steps, 500 minibatches per epoch.
+# Same seven-agent Harvest environment as the existing MAE/MAPPO experiments.
+ENV_NAME: harvest_common_open
+ENV_KWARGS:
+  num_agents: 7
+  num_inner_steps: 1000
+  shared_rewards: true
+  cnn: true
+  jit: true
+PARAMETER_SHARING: false
+ACTOR_OBJECTIVE: fcgrad
+# Collective policy gradient until the consumed steps at rollout start reach this value.
+GRADIENT_START_ENV_STEPS: 10_000_000
+NUM_ENVS: 64
+NUM_STEPS: 1000
+NUM_MINIBATCHES: 500
+UPDATE_EPOCHS: 2
+TOTAL_TIMESTEPS: 160000000
+LR: 0.0005
+ANNEAL_LR: true
+GAMMA: 0.99
+GAE_LAMBDA: 0.95
+CLIP_EPS: 0.2
+ENT_COEF: 0.01
+VF_COEF: 0.5
+MAX_GRAD_NORM: 0.5
+BETA: 0.8
+# Normalization and finite initial-state estimator are not specified in the paper.
+ADVANTAGE_NORMALIZATION: per_head
+INITIAL_STATE_COUNT: 32
+INITIAL_STATE_SEED: 700030
+SEED: 31
+REQUIRE_GPU: true
+LOG_INTERVAL_UPDATES: 1
+CHECKPOINT_INTERVAL_STEPS: 150_000_000
+RUN_FINAL_EVALUATION: true
+TEST_EPISODES: 32
+TEST_SEED: 900030
+RESUME: null
+OUTPUT_DIR: ./algorithms/FCGradIPPO/runs/${ENV_NAME}/paper_${ACTOR_OBJECTIVE}_seed${SEED}
+WANDB_MODE: online
+ENTITY: ''
+PROJECT: socialjax_harvest
+defaults:
+- override /hydra/job_logging: disabled
+- override /hydra/hydra_logging: disabled
+- _self_
+hydra:
+  job:
+    chdir: false
+  output_subdir: null
+  run:
+    dir: .
